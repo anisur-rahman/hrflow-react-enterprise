@@ -1,7 +1,32 @@
+/*
+ * index.css — the global stylesheet of HRFlow Enterprise.
+ *
+ * Why this file exists:
+ * - It holds styles that apply to the whole app, not to one component.
+ * - main.jsx imports it with `import './index.css';`. Vite then adds these
+ *   styles to the page, so they affect every component App renders.
+ * - Styles here are global: a rule like `body { ... }` or `p { ... }` applies
+ *   everywhere. Keep only app-wide base styles here; component styles will go
+ *   in their own files (or Material UI's `sx` prop) later in the course.
+ * - When Material UI is added, its CssBaseline component will replace most of
+ *   these base styles.
+ *
+ * Vue comparison: like a global CSS file imported in main.js, as opposed to
+ * a component's <style scoped> block.
+ *
+ * Note: CSS only supports block comments like this one. `//` is not a comment in CSS.
+ */
+
+/* `body` targets the <body> element of index.html, which contains the whole app. */
 body {
+  /* Remove the browser's default 8px margin around the page. */
   margin: 0;
+  /* Add 40px of space on all four sides between the page edge and the content. */
   padding: 40px;
+  /* Use Arial; if it isn't installed, fall back to any sans-serif font. */
   font-family: Arial, sans-serif;
+  /* Light grey page background (hex colour: red f5, green f5, blue f5). */
   background-color: #f5f5f5;
+  /* Near-black text colour; softer on the eyes than pure black (#000). */
   color: #222;
-}
+} /* End of the body rule. */
