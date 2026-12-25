@@ -6,23 +6,28 @@
   - It is the first file the browser loads. Vite serves it at
     http://localhost:5173 in development and copies it into dist/ when you build.
   - HRFlow is a Single Page Application (SPA): there is only this one HTML page.
-    React draws every screen (Dashboard, Employees, Leave...) inside
-    <div id="root"> with JavaScript instead of loading new HTML pages.
-  - It stays almost empty on purpose. It provides the page settings in <head>,
-    the empty root div, and the script tag that starts React (main.jsx).
+    React draws every screen (Dashboard, Employees, Leave...) inside the
+    "root" div with JavaScript instead of loading new HTML pages.
+  - It stays almost empty on purpose. It provides the page settings in the
+    head section, the empty root div, and the script tag that starts React (main.jsx).
   - Unlike older tools, Vite keeps index.html in the project root (not in
     public/) because it is the starting point of the build.
 
   Vue comparison: same as index.html in a Vue + Vite project, where the
-  root div is usually <div id="app">.
+  root div usually has id="app".
 
-  Note: HTML comments use this syntax. The <!doctype html> line stays first,
+  Note: HTML comments use this syntax. The doctype line stays first,
   above this comment, so browsers always use standards mode.
+
+  Warning: never write real tag names in angle brackets inside comments in
+  this file. In development Vite inserts its React startup script right after
+  the first "head" tag it finds, even one inside a comment, which leaves the
+  page blank with the error "@vitejs/plugin-react can't detect preamble".
 -->
 <!-- Doctype (line 1): tells the browser this is a modern HTML5 document. -->
-<!-- <html> is the root element of the page; lang="en" tells browsers and screen readers the page is in English. -->
+<!-- html is the root element of the page; lang="en" tells browsers and screen readers the page is in English. -->
 <html lang="en">
-  <!-- <head> holds page settings and metadata; nothing in it is shown on the page itself. -->
+  <!-- The head section holds page settings and metadata; nothing in it is shown on the page itself. -->
   <head>
     <!-- Use UTF-8 text encoding so all characters (é, ñ, emoji...) display correctly. -->
     <meta charset="UTF-8" />
@@ -33,7 +38,7 @@
     <!-- Text shown in the browser tab and used for bookmarks and search results. -->
     <title>HRFlow Enterprise</title>
   </head>
-  <!-- <body> holds everything visible on the page. -->
+  <!-- The body holds everything visible on the page. -->
   <body>
     <!-- The empty container React takes over. main.jsx finds it with
          document.getElementById('root') and renders the App component inside it. -->
