@@ -1,24 +1,55 @@
+# .gitignore — files and folders git should NOT track or push to GitHub.
+#
+# Why this file exists:
+# - Some files are generated, huge, personal or secret. They should not be in
+#   the repository, because anyone can recreate them (npm install, npm run build)
+#   or they only matter on your own computer.
+# - git reads this file and leaves matching files out of `git status`,
+#   `git add` and commits.
+#
+# Syntax:
+# - Each line is a pattern. `*` matches any characters, `?` matches one character.
+# - A name like `dist` matches that file or folder anywhere in the project.
+# - A line starting with `!` makes an exception (track this file after all).
+# - Lines starting with `#` are comments. Comments must be on their own line.
+
 # Logs
+# The logs/ folder, if a tool creates one.
 logs
+# Any file ending in .log.
 *.log
+# Error logs written by npm when an install or script crashes.
 npm-debug.log*
+# Error logs written by Yarn (another package manager).
 yarn-debug.log*
 yarn-error.log*
+# Error logs written by pnpm (another package manager).
 pnpm-debug.log*
+# Error logs written by Lerna (a tool for multi-package repos).
 lerna-debug.log*
 
+# Installed packages. Huge, and recreated from package-lock.json by `npm install`.
 node_modules
+# Production build output from `npm run build`. Recreated on every build.
 dist
+# Build output for server-side rendering (not used yet).
 dist-ssr
+# Local-only files such as .env.local, which often hold secrets like API keys.
 *.local
 
 # Editor directories and files
+# VS Code settings are personal, so ignore the folder...
 .vscode/*
+# ...except extensions.json, which recommends extensions to everyone on the project.
 !.vscode/extensions.json
+# JetBrains editor settings (WebStorm, IntelliJ).
 .idea
+# Hidden folder-settings files macOS creates in every folder you open in Finder.
 .DS_Store
+# Visual Studio files.
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
+# Temporary swap files created by the Vim editor (.swp, .swo, ...).
 *.sw?
