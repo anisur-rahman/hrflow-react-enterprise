@@ -1,13 +1,45 @@
 <!doctype html>
+<!--
+  index.html — the single HTML page of HRFlow Enterprise.
+
+  Why this file exists:
+  - It is the first file the browser loads. Vite serves it at
+    http://localhost:5173 in development and copies it into dist/ when you build.
+  - HRFlow is a Single Page Application (SPA): there is only this one HTML page.
+    React draws every screen (Dashboard, Employees, Leave...) inside
+    <div id="root"> with JavaScript instead of loading new HTML pages.
+  - It stays almost empty on purpose. It provides the page settings in <head>,
+    the empty root div, and the script tag that starts React (main.jsx).
+  - Unlike older tools, Vite keeps index.html in the project root (not in
+    public/) because it is the starting point of the build.
+
+  Vue comparison: same as index.html in a Vue + Vite project, where the
+  root div is usually <div id="app">.
+
+  Note: HTML comments use this syntax. The <!doctype html> line stays first,
+  above this comment, so browsers always use standards mode.
+-->
+<!-- Doctype (line 1): tells the browser this is a modern HTML5 document. -->
+<!-- <html> is the root element of the page; lang="en" tells browsers and screen readers the page is in English. -->
 <html lang="en">
+  <!-- <head> holds page settings and metadata; nothing in it is shown on the page itself. -->
   <head>
+    <!-- Use UTF-8 text encoding so all characters (é, ñ, emoji...) display correctly. -->
     <meta charset="UTF-8" />
+    <!-- The small icon shown in the browser tab. "/" means the public/ folder, so this is public/favicon.svg. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Make the page fit the device's screen width on phones and tablets instead of showing a zoomed-out desktop page. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Text shown in the browser tab and used for bookmarks and search results. -->
     <title>HRFlow Enterprise</title>
   </head>
+  <!-- <body> holds everything visible on the page. -->
   <body>
+    <!-- The empty container React takes over. main.jsx finds it with
+         document.getElementById('root') and renders the App component inside it. -->
     <div id="root"></div>
+    <!-- Load and run main.jsx, which starts React. type="module" lets the file
+         use import/export. Vite converts the JSX into plain JavaScript the browser understands. -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
